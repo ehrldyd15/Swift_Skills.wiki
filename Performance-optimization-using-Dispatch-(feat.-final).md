@@ -33,9 +33,23 @@ Human 클래스를 참조해야 할지, 혹은 오버라이딩 한 하위 클래
 
 이를 Static Dispatch로 바꿔주는 방법을 아래에서 설명하기로 한다.
 
+# 2. Static Dispatch를 이용한 성능 최적화 방법
 
+### 2-1. 상속, 오버라이딩 될 필요가 없는 클래스, 메소드, 프로퍼티에 final 키워드 입력
 
+swift에서 final은 클래스, 메소드, 프로퍼티 앞에 붙일 수 있는 키워드이다.
 
+final이 붙은 클래스의 경우 상속이 불가하고, 메소드, 프로퍼티에 붙을 경우 더이상 하위 클래스에서 오버라이딩을 할 수 없게 된다.
 
+    final class Human {
+        var name: String = ""
+        
+        func callHello() {
+            print("Hello Human!")
+        }
+    }
+     
+    class Teacher: Human { } // error! Inheritance from a final class 'Human'
 
+위와 같이 Human 자체가 상속이 불가능 하기 때문에 클래스 내의 모든 
 
