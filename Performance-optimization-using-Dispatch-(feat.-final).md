@@ -51,5 +51,27 @@ final이 붙은 클래스의 경우 상속이 불가하고, 메소드, 프로퍼
      
     class Teacher: Human { } // error! Inheritance from a final class 'Human'
 
-위와 같이 Human 자체가 상속이 불가능 하기 때문에 클래스 내의 모든 
+위와 같이 Human 자체가 상속이 불가능 하기 때문에 클래스 내의 모든 프로퍼티(name), 메소드(callHello)가 Static Dispatch로 동작한다.
+
+만약 프로퍼티, 메소드에 한해 final을 붙인다면
+
+    class Human {
+        final var name: String = ""
+        
+        var age: Int = 0
+        
+        final func callHello() {
+            print("Hello Human!")
+        }
+        
+        func callGoodbye() {
+            print("Goodbye Human!")
+        }
+    }
+
+final 키워드가 붙은 프로퍼티(name), 메서드(sayHello)는 오버라이딩이 불가하여 Static Dispatch로 동작한다.
+
+final 키워드가 붙지 않은 프로퍼티(age), 메서드(sayHo)는 오버라이딩이 가능하므로 Dynamic Dispatch로 동작한다.
+
+
 
