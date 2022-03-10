@@ -141,3 +141,10 @@ Teacher이란 클래스는 callHello란 메소드를 자기 클래스 내에서 
     human.callHello() // Hello Teacher!
 
 만약 위와같이 변수 human의 타입이 Teacher이면 정상적으로 "Hello Teacher!"이 출력된다.
+
+
+
+
+
+**자료출처**
+https://babbab2.tistory.com/144
