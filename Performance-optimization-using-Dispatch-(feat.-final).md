@@ -26,3 +26,16 @@ Human 클래스를 참조해야 할지, 혹은 오버라이딩 한 하위 클래
 이처럼, Swift에서 클래스는 상속을 지원하기 때문에 오버라이딩의 가능성이 있어서 Dynamic Dispatch로 동작한다.
 
 사실 Property 또한 오버라이딩이 가능하기 때문에 Property도 같이 Dynamic Dispatch로 동작한다.
+
+따라서 성능이 중요한 코드에서 Dynamic Dispatch는 사실 바람직하지 않을 수 있다.
+
+만약 상속 가능성이 없는 클래스나, 오버라이딩이 되지 않는 프로퍼티와 메소드의 경우, 굳이 Dynamic Dispatch로 동작할 필요가 없으니
+
+이를 Static Dispatch로 바꿔주는 방법을 아래에서 설명하기로 한다.
+
+
+
+
+
+
+
