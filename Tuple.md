@@ -132,18 +132,18 @@ case 조건을 위처럼 Tuple 자료형으로 설정하는것이 가능하다.
 
 ### 4-4. value binding을 활용할 수 있다
 
-        let testDouble = (15.0, 10.0)
-        
-        switch testDouble {
-        case let(w, h) where w / h == 15.0 / 10.0:
-            print("15:10")
-        case (_, 900):
-            print("NO")
-        case (1000...1500, 2000):
-            print("OK")
-        default:
-            break
-        }
+    let testDouble = (15.0, 10.0)
+    
+    switch testDouble {
+    case let(w, h) where w / h == 15.0 / 10.0:
+        print("15:10")
+    case (_, 900):
+        print("NO")
+    case (1000...1500, 2000):
+        print("OK")
+    default:
+        break
+    }
 
 튜플의 멤버 값은 상수 w, h에 바인딩해서 조건문을 만드는것이 가능하다.
 
