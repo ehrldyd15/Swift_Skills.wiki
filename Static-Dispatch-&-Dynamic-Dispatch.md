@@ -96,7 +96,26 @@ ClassA의 callHello가 아닌 ClassB의 callHello를 참조해야 한다.
 (이를 해결하는 Static Dispatch는 뒤에 설명.....)
 
 
+### 2-2. Value Type에서의 Dispatch
 
+Value Type인 구조체, 열거형은 상속을 할 수 없다는 특징 때문에
 
+오버라이딩이 될 가능성이 없고, 따라서 Static Dispatch를 사용한다
 
+위에서 Dispatch는 오버라이딩의 개념 때문에 Dynamic Dispatch로 동작했는데,
 
+Value Type은 상속이 안 되니까 Static Dispatc가 가능한 것임
+
+    struct ClassA {
+        func callHello() {
+            print("Hello ClassA!")
+        }
+    }
+
+구조체의 경우 어디서 callHello란 함수를 불러도,
+
+늘 ClassA이란 구조체 안의 함수가 불릴 것이 보장되기 때문에 
+
+런타임에 따로 추적할 필요가 없어서 컴파일 타임에 결정이 된다.
+
+### 2-3. Protocol에서의 Dispatch
