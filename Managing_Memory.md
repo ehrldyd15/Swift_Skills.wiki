@@ -235,7 +235,8 @@ Closure 역시 Class와 마찬가지로 Reference Type이다.
 
 VC호출시 VC가 pop한다면 Log가 제대로 찍히는지도 확인해야겠다.
 
-
+**자료출처**
+https://wodyios.tistory.com/8
 
 
 
