@@ -69,9 +69,77 @@ final이 붙은 클래스의 경우 상속이 불가하고, 메소드, 프로퍼
         }
     }
 
-final 키워드가 붙은 프로퍼티(name), 메서드(sayHello)는 오버라이딩이 불가하여 Static Dispatch로 동작한다.
+final 키워드가 붙은 프로퍼티(name), 메소드(callHello)는 오버라이딩이 불가하여 Static Dispatch로 동작한다.
 
-final 키워드가 붙지 않은 프로퍼티(age), 메서드(sayHo)는 오버라이딩이 가능하므로 Dynamic Dispatch로 동작한다.
+final 키워드가 붙지 않은 프로퍼티(age), 메소드(callGoodbye)는 오버라이딩이 가능하므로 Dynamic Dispatch로 동작한다.
 
+### 2-2. 접근이 현재 파일로 제한되는 경우 private 키워드 붙이기
+
+private 키워드를 붙일 경우, 참조할 수 있는 곳이 현재 파일로 제한된다.
+
+따라서 컴파일러는 private 키워드가 참조될 수 있는 곳에서 오버라이딩이 되는지 안 되는지를 알아서 판단하게 된다.
+
+그리고 만약 오버라이딩 되는 곳이 없다면 스스로 final 키워드를 추론해서 Static Dispath로 동작한다.
+
+    class Human {
+        private var name: String = ""
+        private var alias: String = ""
+        
+        var age: Int = 0
+        
+        class human: Human {
+            override var name: String {
+                didSet {
+                    print("이름 바꼈다!")
+                }
+            }
+        }
+    }
+
+여기서 private 키워드가 붙은 name, alias는 컴파일러가 오버라이딩이 될 수 있는지를 알아서 판단한다.
+
+따라서 name이란 프로퍼티는 참조될 수 있는 곳(human)에서 오버라이딩을 하고 있으며 이때는 Dynamic Dispatch로 동작하고
+
+alias란 프로퍼티는 참조될 수 있는 곳에서 오버라이딩을 하고 있지 않으니 이때는 Static Dispatch로 동작한다.
+
+private 키워드가 붙지 않은 age는 당연히 Dynamic Dispatch로 동작하게 된다.
+
+그런데 name이란 키워드는 private가 붙어서 외부에서 호출을 못하는데 
+
+오버라이딩 하는 거랑 Dynamic Dispatch로 동작하는 거랑 무슨 연관이 있을까?
+
+    class Human {
+        private var name: String = ""
+        private var alias: String = ""
+        
+        var age: Int = 0
+     
+        class Human2: Human {
+            override var name: String {
+                didSet {
+                    print("이름 바꼈다!")
+                }
+            }
+        }
+     
+        func resetName() {
+            name = ""
+        }
+    }
+     
+    var human: Human = .init()
+    human.resetName() // (Human의 name 호출)
+     
+    human = Human.Human2.init()
+    human.resetName() // "이름 바꼈다!" (Human2의 name 호출)
+
+이렇게 private으로 선언된 프로퍼티나 메소드를 더 상위 접근 제어자를 가진 곳인 resetName에서 사용할 경우,
+
+resetName란 메서드를 호출했을 때 name이란 프로퍼티가 참조되어야 하는 타입이 다르기 때문에
+
+Dynamic Dispatch로 동작하게 된다.
+
+**자료출처**
+https://babbab2.tistory.com/145?category=828998
 
 
