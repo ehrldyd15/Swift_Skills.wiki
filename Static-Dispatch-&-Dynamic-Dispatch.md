@@ -28,5 +28,9 @@ Reference Type의 Class는 상속의 가능성이 있다.
 
 서브 클래스에서 함수를 호출할 수 있기 때문에, Dynamic Dispatch를 사용한다.
 
+자주 사용하는 Class의 경우 Dynamic Dispatch를 사용한다.
+
+그 이유는 '오버라이딩'의 가능성 때문이다.  
+
 
 
