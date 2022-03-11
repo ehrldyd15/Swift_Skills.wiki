@@ -198,7 +198,8 @@ get/set 부분이 중복적으로 나오고 있다.
         var wrappedValue: T {
             get {
                 self.storage.object(forKey: self.key) as? T ?? self.defaultValue
-            } set {
+            } 
+            set {
                 self.storage.set(newValue, forKey: self.key)
             }
         }
