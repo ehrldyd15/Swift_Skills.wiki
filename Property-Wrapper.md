@@ -88,6 +88,51 @@ wrappedValue 값과 로직을 넣어주면 오류가 해결된다.
 
 town이라는 프로퍼티 자체에 로직들을 연결할 수 있다.
 
+Uppercase역시 하나의 struct로 만들어져 있기 때문에
+
+    struct Address {
+        @Uppercase(wrappedValue: "earth")
+        var town: String
+    }
+    
+    let address = Address()
+    print(address.town) // Earth
+
+이런식으로 쓸 수 있다. 하지만 town에 기본값을 할당하는것은 적절치 못하므로 가급적 사용하지 않는다.
+
+기본적으로 연산 프로퍼티는 자기 자신의 값을 바꿀 수 없기 때문에 
+
+private저장 프로퍼티를 하나 두고 그 프로퍼티를 가지고 연산을 했지만 그게 싫으면 아래처럼 코딩이 가능하다.
+
+    @propertyWrapper
+    struct Uppercase {
+        var wrappedValue: String {
+            didSet {
+                self.wrappedValue = wrappedValue.uppercased()
+            }
+        }
+        
+        init(wrappedValue initialValue: String) {
+            self.wrappedValue = initialValue.uppercased()
+        }
+    }
+    
+    struct Address {
+        @Uppercase var town: String
+    }
+    
+    let address = Address(town: "earth")
+    print(address.town) // Earth
+
+didSet은 init시에 호출되지 않으므로 init에서도 uppercased를 호출해줘야 한다.
+
+# 4. 활용법
+
+
+
+
+
+
 
 
 
