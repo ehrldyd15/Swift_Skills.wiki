@@ -128,8 +128,130 @@ didSet은 init시에 호출되지 않으므로 init에서도 uppercased를 호�
 
 # 4. 활용법
 
+    class UserManager {
+        static var usesTouchID: Bool {
+            get {
+                return UserDefaults.standard.bool(forKey: "usesTouchID")
+            }
+            set {
+                UserDefaults.standard.set(newValue, forKey: "usesTouchID")
+            }
+        }
+        
+        static var myEmail: String? {
+            get {
+                return UserDefaults.standard.string(forKey: "myEmail")
+            }
+            set {
+                UserDefaults.standard.set(newValue, forKey: "myEmail")
+            }
+        }
+        
+        static var isLoggedIn: Bool {
+            get {
+                return UserDefaults.standard.bool(forKey: "isLoggedIn")
+            }
+            set {
+                UserDefaults.standard.set(newValue, forKey: "isLoggedIn")
+            }
+        }
+    }
 
+get/set 부분이 중복적으로 나오고 있다.
 
+    @propertyWrapper
+    struct UserDefault<T> {
+        let key: String
+        let defaultValue: T
+        
+        var wrappedValue: T {
+            get {
+                UserDefaults.standard.object(forKey: self.key) as? T ?? self.defaultValue
+            }
+            set {
+                UserDefaults.standard.set(newValue, forKey: self.key)
+            }
+        }
+    }
+
+위와 같이 선언해 준다.
+
+    class UserManager {
+        @UserDefault(key: "usesTouchID", defaultValue: false)
+        static var usesTouchID: Bool
+        
+        @UserDefault(key: "myEmail", defaultValue: nil)
+        static var myEmail: String?
+        
+        @UserDefault(key: "isLoggedIn", defaultValue: false)
+        static var isLoggedIn: Bool
+    }
+
+이렇게 사용하면 된다.
+
+    @propertyWrapper
+    struct UserDefault<T> {
+        let key: String
+        let defaultValue: T
+        let storage: UserDefaults
+        
+        var wrappedValue: T {
+            get {
+                self.storage.object(forKey: self.key) as? T ?? self.defaultValue
+            } set {
+                self.storage.set(newValue, forKey: self.key)
+            }
+        }
+    }
+    
+    class UserManager {
+        @UserDefault(key: "usesTouchID", defaultValue: false, storage: .standard)
+        static var usesTouchID: Bool
+        
+        @UserDefault(key: "myEmail", defaultValue: nil, storage: .standard)
+        static var myEmail: String?
+        
+        @UserDefault(key: "isLoggedIn", defaultValue: false, storage: .standard)
+        static var isLoggedIn: Bool
+    }
+
+storage를 지정할수도 있다.
+
+standard만 써도 된다면 UserDefault Property Wrapper쪽에 initializer를 따로 놓고 기본값을 넣어주도록 해도 될 것 같다.
+
+    @propertyWrapper
+    struct UserDefault<T> {
+        let key: String
+        let defaultValue: T
+        let storage: UserDefaults
+        
+        var wrappedValue: T {
+            get {
+                self.storage.object(forKey: self.key) as? T ?? self.defaultValue
+            } set {
+                self.storage.set(newValue, forKey: self.key)
+            }
+        }
+        
+        init(key: String, defaultValue: T, storage: UserDefaults = .standard) {
+            self.key = key
+            self.defaultValue = defaultValue
+            self.storage = storage
+        }
+    }
+    
+    class UserManager {
+        @UserDefault(key: "usesTouchID", defaultValue: false)
+        static var usesTouchID: Bool
+        
+        @UserDefault(key: "myEmail", defaultValue: nil)
+        static var myEmail: String?
+        
+        @UserDefault(key: "isLoggedIn", defaultValue: false)
+        static var isLoggedIn: Bool
+    }
+
+이렇게.....
 
 
 
