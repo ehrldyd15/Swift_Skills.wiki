@@ -115,6 +115,7 @@ subscript를 타입 내부에 구현해주면 된다.
 이처럼 Contact에 지구라는 프로퍼티는 없지만 dynamicMemberLookup이 Subscript를 dot syntax로 호출할 수 있도록 도와주는 것임
 
 **자료출처**
+
 https://zeddios.tistory.com/1224?category=685736
 
 
