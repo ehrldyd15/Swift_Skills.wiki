@@ -97,9 +97,51 @@ return json구문이 실행된다.
 
 print되는 json과 return되는 json의 값은 nil이 되어 오류가 발생한다.
 
+    func ServerConnect(api: Stringm, params: String) -> NSDictionary {
+        let apiUrl = url + api
+        
+        var request = URLRequest(url: URL(string: apiUrl)!)
+        request.httpMethod = "POST"
+        request.httpBody = params.data(using: String.Encoding.utf8)
+        
+        var json: NSDictionary!
+        let semaphore = DispatchSemaphore(value: 0) ✅ // 세마포어 선언
+        
+        let task = URLSession.shared.dataTask(with: request, completionHandler: { data, response, error in
+            if error != nil {
+                print("error: \(error)")
+                
+                return
+            }
+            
+            print("Success Request, params: \(params)")
+            
+            let responseString = String(data: data!, encoding: .utf8)
+            print("responseString = \(responseString)")
+            
+            json = ParsingJSON(data: data!) // data를 JSON(NSDictionary)형태로 바꾸는 함수
+            
+            semaphore.signal() ✅ // 네트워크가 끝나면 신호를 보낸다.
+        })
+        
+        task.resume()
+        
+        semaphore.wait() ✅ // 네트워크가 끝날떄까지 대기
+        
+        print("resultJSON: \(json)")
+        
+        return json
+    }
+    
+위 코드는 세마포어를 활용한 네트워킹으로, 비동기식으로 작동하는 dataTask의 네트워킹이 완료될떄까지 기다리기 때문에
 
+print되는 json과 return되는 json의 값은 nil값이 아닌 서버로부터 수신받은 정확한 값이 된다.
 
+세마포어는 비동기식 구만때문에 발생하는 복잡한 프로그램 로직을 동기화하여, 규틱적이고 정확한 프로그래밍을 가능하게 해주는 유용한 기능이다.
 
+**자료출처**
+
+https://m.blog.naver.com/PostView.naver?isHttpsRedirect=true&blogId=wlsdml1103&logNo=221027677847
 
 
 
