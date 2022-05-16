@@ -66,6 +66,7 @@ lazy var greeting을 보면 클로저 내부에서 self.name을 통해 name프�
         lazy var greeting: () -> String = { [weak self] in
             return "Hello my name is \(((self?.name))!)"
         }
+
         init(name: String){
             self.name = name
         }
