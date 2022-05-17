@@ -109,11 +109,11 @@ Protocol에 정의한 함수를 실체화 시켜준다.
         }
         
         func printCoffee() {
-            print("아메리카노")
+            print(coffee)
         }
         
         func printMeal() {
-            print("피자")
+            print(meal)
         }
     }
 
