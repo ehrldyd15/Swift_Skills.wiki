@@ -99,11 +99,60 @@ Menu라는 Protocol은 printCoffee()와 printMeal()함수를 가지고 있다.
 
 Protocol에 정의한 함수를 실체화 시켜준다. 
 
+    class Eat: Menu {
+        var coffee: String
+        var meal: String
+        
+        init(coffee: String, meal: String) {
+            self.coffee = coffee
+            self.meal = meal
+        }
+        
+        func printCoffee() {
+            print("아메리카노")
+        }
+        
+        func printMeal() {
+            print("피자")
+        }
+    }
 
+기존의 방식과 다르게 todayEat변수는 추상적인 객체인 Menu타입에 의존하게 된다.
 
+여기서 changeMenu함수를 활용해서 의존성 주입을 시킬 수 있다.
 
+    struct Person {
+        var todayEat: Menu
+        
+        func printCoffee() {
+            todayEat.printCoffee()
+        }
+        
+        func printMeal() {
+            todayEat.printMeal()
+        }
+        
+        mutating func changeMenu(menu: Menu) {
+            self.todayEat = menu
+        }
+    }
 
+이렇게 구현한다면 Eat객체와 Person객체는 거의 독립적인 객체가 된다. 
 
+Eat 객체를 수정하거나 Person을 수정한다고 해서 상대 객체를 함께 수정해야 하는 문제를 방지할 수 있다. 
+
+    let menu = Eat(coffee: "아메리카노", meal: "피자")
+    let anotherMenu = Eat(coffee: "라떼", meal: "햄버거")
+
+    var suhshin = Person(todayEat: menu)
+
+    suhshin.printCoffee() // print 아메리카노
+    suhshin.changeMenu(menu: anotherMenu)
+    suhshin.printCoffee() // print 라떼
+
+### 자료출처
+
+https://80000coding.oopy.io/68ee8d89-5d05-449d-87e2-5fba84d604ca
 
 
 
