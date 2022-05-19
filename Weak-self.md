@@ -57,7 +57,7 @@ unowned는 optional을 강제로 unwrapping하는 것과 같으며, nil이 되�
 
 [weak self]가 훨씬 안전하다는 사실을 확인했으니 모든 클로저에서 [weak self]를 사용해야 할까?
 
-### Non-escaping closure
+### [Non-escaping closure]
 
 Non-escaping closure는 범위(scope) 내에서 실행된다. 
 
@@ -67,7 +67,7 @@ Non-escaping closure(예: compactMap과 같은 고차 함수)는 강력한 참�
 
 weak 또는 unowned를 사용할 필요가 없다.
 
-### Escaping closure
+### [Escaping closure]
 
 Escaping closure는 저장될 수 있고 다른 클로저로 전달될 수 있으며 미래의 어느 시점에 실행될 수 있다.
 
@@ -77,7 +77,7 @@ Escaping closure는 다음 두 조건이 모두 충족되는 경우에 weak 또�
 
  - 클로저 내부의 객체(예: self)는 클로저(또는 전달된 다른 클로저)에 대한 강력한 참조를 유지한다.
 
-### Delayed Deallocation
+### [Delayed Deallocation]
 
 Delayed Deallocation는 Escaping 및 Non-escaping 클로저에서 나타나는 부작용이다. 
 
@@ -97,7 +97,7 @@ Delayed Deallocation는 Escaping 및 Non-escaping 클로저에서 나타나는 �
 
 self에 액세스하는 대신 guard let self = self를 사용하면 발생하는 잠재적인 부작용이 있다.
 
-### ‘guard let self = self else { return }’
+### [‘guard let self = self else { return }’]
 
 Delayed Deallocation가 나타날 수 있는 클로저에서 'guard let self = self' 구문을 사용한다면 Delayed Deallocation를 방지할 수 없다.
 
@@ -105,7 +105,7 @@ Delayed Deallocation가 나타날 수 있는 클로저에서 'guard let self = s
 
 다시 말하면, 'guard let' 구문은 클로저의 수명 동안 self가 할당 해제되는 것을 방지해 self가 유지되도록 보장한다.
 
-### 'self?.'
+### ['self?.']
 
 'guard let' 구문을 사용하지 않고 대신 Optional Chaining(ex: self?.)을 사용하는 경우
 
@@ -121,8 +121,129 @@ guard let' 구문은 경우에 따라 Delayed Deallocation로 이어질 수 있�
 
  - 객체가 할당 해제 되기 전 모든 작업이 완료되었는지 확인하려는 경우(예: 데이터 손상 방지를 위해)
 
+## 4. Common situations where [weak self] may or may not be needed.
 
+[weak self]가 필요할 수도 있고 필요하지 않을 수도 있는 일반적인 상황 몇 가지가 있다.
 
+### [Grand Central Dispatch(GCD)]
+
+GCD 호출은 나중에 실행하기 위해 저장하지 않는 한 순환참조의 위험이 없다.
+
+        // 예를 들어, 이러한 호출은 [weak self] 없이도 즉시 실행되기 때문에 메모리 누수를 일으키지 않는다.
+        func nonLeakyDispatchQueue() {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+                self.view.backgroundColor = .red
+            }
+
+            DispatchQueue.main.async {
+                self.view.backgroundColor = .red
+            }
+
+            DispatchQueue.global(qos: .background).async {
+                print(self.navigationItem.description)
+            }
+        }
+
+        // 그러나 다음 DispatchWorkItem은 속성(property)에 저장하고 [weak self] 키워드 없이 클로저 내부에서 self를 참조하기 때문에 메모리 누수가 발생한다.
+        func leakyDispatchQueue() {
+            let workItem = DispatchWorkItem {
+                self.view.backgroundColor = .red
+            }
+
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.0,
+                              execute: workItem)
+
+            self.workItem = workItem // stored in a property
+        }
+
+### [UIView.Animate 및 UIViewPropertyAnimator]
+
+GCD와 마찬가지로 애니메이션 호출도 속성(property)에 UIViewPropertyAnimator를 저장하지 않는 한 순환참조의 위험이 없다.
+
+        // 예를 들어 다음 호출은 안전하다.
+        func animteToRed() {
+            UIView.animate(withDuration: 3.0) {
+                self.view.backgroundColor = .red
+            }
+        }
+
+        // 반면에 다음 방법은 [weak self]를 사용하지 않고 나중에 사용할 수 있도록 애니메이션을 저장하기 때문에 순환참조를 유발한다.
+        func setupAnimation() {
+            let anim = UIViewPropertyAnimator(duration: 2.0,
+                                  curve: .linear) {
+                self.view.backgroundColor = .red
+            }
+            
+            anim.addCompletion { _ in
+                self.view.backgroundColor = .white
+            }
+            
+            self.animationStorage = anim
+        }
+
+### [Storing a function in a property]
+
+한 객체의 클로저나 함수를 다른 객체에 전달하여 속성에 저장하는 상황은 눈에 띄지 않는 메모리 누수를 유발할 수 있다.
+
+예를 들어, 속성(property)에 클로저를 저장하는 PresentedController가 있다.
+
+        class PresentedController: UIViewController {
+          var closure: (() -> Void)?
+        }
+
+그리고 PresentedController를 가지고 있는 MainViewController가 있고, 
+
+MainViewController의 printer() 메소드를 PresentedController의 클로저에 저장한다.
+
+        class MainViewController: UIViewController {
+          
+          var presented = PresentedController()
+
+          func setupClosure() {
+            // 함수 자체를 할당하기 때문에 ()괄호를 포함하지 않음.
+            presented.closure = printer
+          }
+
+          func printer() {
+            print(self.view.description)
+          }
+        }
+
+이제 PresentedController에서 클로저를 호출하면 MainViewController의 self.view.description를 프린트할 수 있다.
+
+하지만 이 코드는 명시적으로 self를 사용하지 않았음에도 순환참조를 유발한다.
+
+self는 printer에 암시되어 있다.(printer == self.priner) 
+
+따라서 클로저는 self.printer에 대한 강력한 참조를 유지하는 반면 self는 클로저를 소유하는 PresentedController를 소유한다.
+
+때문에 순환참조를 제거하기 위해 [weak self]를 포함하도록 setupClosure를 수정해야 한다.
+
+        func setupClosure() {
+            presented.closure = { [weak self] in
+                // 범위(scope) 내에서 해당 함수를 호출하기를 원하기 때문에
+                // 이번에는 프린터 다음에 ()괄호를 포함.
+                self?.printer()
+            }
+        }
+
+### [Timer]
+
+Timer는 속성(property)에 저장하지 않더라도 문제를 일으킬 수 있다.
+
+ - Timer가 반복된다.
+
+ - [weak self]를 사용하지 않고 클로저에서 self를 참조한다.
+
+이 두 조건이 충족되는 한 타이머는 참조된 컨트롤러 또는 객체의 할당 해제를 방지합니다. 
+
+따라서 기술적으로 메모리 누수보다는 Delayed Deallocation에 가깝다. 
+
+Delayed Deallocation는 무한정 지속된다.
+
+참조된 객체를 무기한 활성 상태로 유지하는 것을 피하기 위해 
+
+더 이상 필요하지 않을 때 타이머를 무효화하고 참조된 객체가 타이머에 대한 강한 참조를 유지하는 경우 [weak self]를 사용해야 한다.
 
 
 ### 자료 출처 
