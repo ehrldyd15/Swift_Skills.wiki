@@ -8,9 +8,43 @@
 
 - 함수는 클로저의 한 형태로, 이름이 있는 클로저이다.
 
+## 클로저 표현
+
     let reverseNames = names.sorted(by: { (s1: String, s2: String) -> Bool in return s1 > s2})
 
 위의 형태의 클로저는 함수로 따로 정의된 형태가 아닌 인자로 들어가 있는 인라인 클로저라고 부른다.
+
+## 클로저 축약
+
+1. 타입 생략
+
+위의 예제에서 sorted(by:)의 경우는 이미 (string, string) -> Bool 타입의 인자가 들어와야 하는지 알고 있기 때문에
+
+클로저에서 타입을 명시하는 것을 생략 할 수 있다.
+
+    let reverseNames = names.sorted(by: {s1, s2 in return s1 > s2})
+
+하지만 코드를 알아보기 힘들고 가시성이 없어서 타입 정도는 명시하는것이 좋음
+
+2. 반환타입 생략
+
+반환 키워드를 생략하는것이 가능하다.
+
+let reverseNames = names.sorted(by: {s1, s2 in s1 > s2})
+
+3. 인자이름 생략
+
+인자 값을 축약해서 사용할 수 있다. (인자의 표기는 $0부터 순서대로)
+
+    let reversedNames = names.sorted(by: { $0 > $1 })
+
+4. 연산자 메소드
+
+연산자를 사용할 수 있는 타입은 연산자만 남길 수 있다.
+
+    let reversedNames = names.sorted(by: > )
+
+5. 후행클로저
 
 
 
