@@ -52,8 +52,8 @@ let reverseNames = names.sorted(by: {s1, s2 in s1 > s2})
 
 함수의 마지막 인자가 클로저이고, 후행 클로저를 사용하면 괄호"()"를 생략할 수 있다.
 
-let reversedNames = names.sorted { $0 > $1 }
-let reversedNames = names.sorted { (s1: String, s2: String) -> Bool in return s1 > s2 }
+    let reversedNames = names.sorted { $0 > $1 }
+    let reversedNames = names.sorted { (s1: String, s2: String) -> Bool in return s1 > s2 }
 
 
 ### 참고자료
