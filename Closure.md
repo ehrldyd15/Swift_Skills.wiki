@@ -220,21 +220,21 @@ Serve 함수는 인자로 () -> String(인자가 없고, Strign을 반환하는 
 
 함수의 인자로 다른 함수를 받는 함수
 
-1. map
+### 1. map
 
 콜렉션 내부의 기존 데이터를 변형하여 새로운 콜렉션 생성
 
     let numbers: [Int] = [2,8,15]
     var newNumbers: [Int] = numbers.map { $0 + 1 } // [3, 9, 16]
 
-2. fillter
+### 2. fillter
 
 콜렉션 내부의 데이터를 조건에 맞는 새로운 콜렉션으로 생성
 
     let numbers: [Int] = [2,8,15]
     var newNumbers: [Int] = numbers.filter { $0 % 2 == 0} // [2, 8]
 
-3. reduce
+### 3. reduce
 
 컨테이너 내부의 콘텐츠를 하나로 통합(ex. Element들의 총합, 총곱 등)
 
