@@ -321,18 +321,133 @@ deferred: 연기된
 
 ## Traits
 
+코드 가독성 상승, Observable 보다 좁은 범위를 선택할 수 있음
 
+### 1. Single
 
+성공이냐, 실패냐를 따지는 one-time 일에 적합 (파일 다운로드, 디스크로딩)
 
+- Single(.success(value)) = .next + .completed
 
+- Single(.error(value)
 
+### 2. Completable
 
+single과 기능이 유사하지만, value값을 emit하지 않음
 
+즉, 일이 제대로 됐는지만 검토할 때 사용(파일 쓰기)
 
+- Completable(.completed)
 
+- Completable(.error(value))
 
+### 3. Maybe
 
+Single + Completable
 
+        example(of: "Single") {
+          
+             let disposeBag = DisposeBag()
+             
+             enum FileReadError: Error {
+                 case fileNotFound, unreadable, encodingFailed
+             }
+             
+             func loadText(from name: String) -> Single<String> {
+
+                 return Single.create{ single in
+                     
+                     let disposable = Disposables.create()
+                     
+                     guard let path = Bundle.main.path(forResource: name, ofType: "txt") else {
+                         single(.error(FileReadError.fileNotFound))
+                         return disposable
+                     }
+                     
+                     guard let data = FileManager.default.contents(atPath: path) else {
+                         single(.error(FileReadError.unreadable))
+                         return disposable
+                     }
+                     
+                     guard let contents = String(data: data, encoding: .utf8) else {
+                         single(.error(FileReadError.encodingFailed))
+                         return disposable
+                     }
+                     
+                     single(.success(contents))
+                     return disposable
+                 }
+             }
+            
+            // test
+            loadText(from: "myFile")
+                   .subscribe{
+                       switch $0 {
+                       case .success(let string):
+                           print(string)
+                       case .error(let error):
+                           print(error)
+                       }
+                   }
+                   .disposed(by: disposeBag)
+            
+            // prints: fileNotFound
+            
+         }
+
+## Do와 debug
+
+### 1. Observable.do
+
+do연산자는 Observable이 never이든 뭐든 간에 일단 실행한다.
+
+- Observable.never() 연산자는 "completed"도 출력하지 않음
+
+- 기존에 never를 하면 .subscribe()가 실행되지만 "completed"가 실행되지 않아서 subscribe()를 동작했는지 유무도 알 수 없었음
+
+- do를 사용하면 subscribe()가 발생된지 알 수 있음
+
+        example(of: "never") {
+            let observable = Observable<Any>.never()
+            
+            let disposeBag = DisposeBag()
+            
+            // 구독했음을 알리는 print("Subscribed")
+            observable.do(
+                onSubscribe: { print("Subscribed")}
+                ).subscribe(
+                    onNext: { (element) in
+                        print(element)
+                },
+                    onCompleted: {
+                        print("Completed")
+                }
+            )
+            .disposed(by: disposeBag)
+        }
+
+        // prints: Subscribed
+
+### 2. Observable.debug()
+
+debug연산자로 출력문을 통해 디버그할 수 있음
+
+콘솔창 출력 형식 : "날짜 시간: \(작성한문자열) -> <subscribed/isDisposed>"
+
+        example(of: "never") {
+            let observable = Observable<Any>.never()
+            let disposeBag = DisposeBag()
+            
+            observable
+                .debug("never 확인")
+                .subscribe()
+                .disposed(by: disposeBag)
+            
+            /* prints
+             2020-05-21 19:46:23.534: never 확인 -> subscribed
+             2020-05-21 19:46:23.536: never 확인 -> isDisposed
+             */
+        }
 
 ### 자료 출처
 
