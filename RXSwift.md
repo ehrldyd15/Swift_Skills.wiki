@@ -164,4 +164,38 @@ showAlert와 같이 옵저버에서 나온 결과에서 RX연산자를 사용하
 
 -> 위에서 문자열 받아서 alert실행
 
+### 3. Schedulers
+
+기존에 사용하던 DispatchQueue와 기능 동일
+
+<img width="930" alt="스크린샷 2022-05-25 오후 1 52 58" src="https://user-images.githubusercontent.com/46097621/170182491-47a1c448-e439-4e10-b6e0-6ef34c2a653c.png">
+
+## RXCocoa
+
+<img width="763" alt="스크린샷 2022-05-25 오후 1 54 03" src="https://user-images.githubusercontent.com/46097621/170182609-0efaf932-72ac-46b3-abcd-c14d4af8cc96.png">
+
+### 1. 개념
+
+RxCocoa란 "UIKit 및 Cocoa개발을 지원하는 클래스"를 보유하고 있는 RxSwift동반 라이브러리로써
+
+다양한 UI구성요소에 대한 반응형 확장(reactive extensions)기능을 추가하여 UI이벤트를 추가 가능
+
+        toggleSwitch.rx.isOn
+         .subscribe(onNext: { isOn in
+           print(isOn ? "It's ON" : "It's OFF")
+         })
+
+### 2. 사용
+
+        use_frameworks!
+
+        target 'MyTargetName' do
+          pod 'RxSwift', '~> 5'
+          pod 'RxCocoa', '~> 5'
+        end
+
+### 참고자료
+
+https://ios-development.tistory.com/95?category=916618
+
 
