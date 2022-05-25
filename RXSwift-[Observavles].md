@@ -107,6 +107,65 @@ example 메소드
 
 ## Observables subscribing
 
+"옵저버에 대한 구독" 즉, 옵저버에 담긴 이벤트들을 방출(emit)하는 것이 subscribe메소드를 사용하는 것
+
+### 1. observable.subscribe()
+
+사전 작업 : Observable에 요소 추가
+
+        example(of: "subscribe") {
+          let one = 1
+          let two = 2
+          let three = 3
+          
+          let observable = Observable.of(one, two, three)
+        }
+
+구독하기(subscribe)
+
+        observable.subscribe { event in
+          print(event)
+          
+          /*
+          --- Example of: subscribe ---
+            next(1)
+            next(2)
+            next(3)
+            completed
+          */
+        }
+
+.subscribe는 정수의 이벤트 객체를 파라미터로 하는 escaping 클로저 형식 메소드, 반환값은 Disposable
+
+<img width="519" alt="스크린샷 2022-05-25 오후 2 48 36" src="https://user-images.githubusercontent.com/46097621/170189063-f0fced96-b800-4193-98b0-0aa932d357cb.png">
+
+### 2. observable.subscribe(onNext:)
+
+next요소만 처리한다는 의미(위에서 그냥 subscribe메소드는 completed까지 출력 했지만 이것은 아닌것을 확인)
+
+        observable.subscribe(onNext: { element in
+            print(element)
+            
+            /* prints
+             1
+             2
+             3
+             */
+        })
+
+### 3. empty()로 설정된 Observable
 
 
 
+
+
+
+
+
+
+
+
+
+### 자료 출처
+
+https://ios-development.tistory.com/97?category=916618
