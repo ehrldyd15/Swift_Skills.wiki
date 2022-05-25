@@ -28,15 +28,84 @@
 
 <img width="481" alt="스크린샷 2022-05-25 오후 2 11 11" src="https://user-images.githubusercontent.com/46097621/170184513-72adf541-ef42-4f60-b0d1-055d8d970548.png">
 
+## Observables(sequence) 생성
 
+### 1. Observables.just()
 
+오직 하나의 요소를 포함하는 sequence 생성
 
+        example(of: "just, of, from") {
+          // 1
+          let one = 1
+          let two = 2
+          let three = 3
+          
+          // 2
+          let observable = Observable<Int>.just(one)
+        }
 
+참고로 [one, two, three]처럼 하나의 배열로도 삽입 가능하다.
 
+example 메소드
 
+        public func example(of description: String,
+                            action: () -> Void) {
+            print("\n--- Example of:", description, "---")
+            action()
+        }
 
+### 2. Observables.of()
 
+타입 추론을 이용하여 secuence 생성
 
+        let observable2_1 = Observable.of(one, two, three)
+
+3개의 integer값에 대한 sequence 생성
+
+        let observable3_1 = Observable.of([one, two, three])
+        let observable3_2 = Observable.just([one, two, three])
+
+.of()로 단일요소 만들기 (.just()와 동일한 결과)
+
+[one, tow, three]와 (one, two, three)의 차이를 주의(단일 요소인 배열, 배열이 아닌 다중 요소)
+
+### 3. Observable.from()
+
+오직 array타입만 처리하며 각각 요소들을 하나씩 "emit"하는 기능
+
+       let observable4 = Observable.from([one, two, three])
+
+### 4. Observable.create()
+
+클로저 형식이며 다양한 값(onNext, onCompleted, ...)을 생성할 수 있음
+
+        example(of: "create") {
+            let disposeBag = DisposeBag()
+            
+            let observable = Observable<String>.create({ (observer) -> Disposable in
+
+                observer.onNext("1")
+                
+                observer.onCompleted()
+                
+                observer.onNext("?")
+                
+                return Disposables.create()
+            })
+
+            observable.subscribe{(event) in
+                print(event)
+            }
+            
+            /* prints
+                next(1)
+                completed
+             */
+        }
+
+        // 위 Disposeables와 subscribe 내용은 뒤에서 계속
+
+## Observables subscribing
 
 
 
