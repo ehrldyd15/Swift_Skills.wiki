@@ -1,6 +1,6 @@
-# Observavles
+# Observables
 
-## Observavles관련 용어 및 기능
+## Observables관련 용어 및 기능
 
 - Observable이란 여러 이벤트들을 생성(="emit")할 수 있는 대상
 
