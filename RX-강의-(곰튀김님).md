@@ -158,6 +158,8 @@ observeOn도 역시 Sugar API에 속하며 이렇게 중간에서 데이터를 �
 
 이런식으로 map, filter, map등으로 데이터를 다양하게 바꿀 수 있다.
 
+역시 이러한 것들도 operator라고 부른다.
+
 
 
 
