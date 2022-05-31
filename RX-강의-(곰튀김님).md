@@ -68,7 +68,77 @@
 
 ### Sugar API
 
+**예제1**
 
+    func downloadJson(_ url: String) -> Observable<String?> {
+        return Observable.create() { emitter in
+            emitter.onNext("Hello World")
+            emitter.onCompleted()
+            return Disposables.create()
+        }
+        
+        // 위의 코드를 아래처럼 간결하게 바꿀 수 있다
+        // 다만 just를 이용하면 Hello World 한개의 데이터만 보낼 수 있다.
+        return Observable.just("Hello World")
+        
+        // 배열로 보낸다고 하더라도 배열 자체 하나의 값만 보내진다.
+        return Observable.just(["Hello, World"])
+        
+        // 배열의 데이터를 하나씩 보내고 싶을때
+        // from을 사용하면 배열의 객체가 순차적으로 보내진다.
+        return Observable.from(["Hello, World"])
+    }
+
+    @IBAction func onLoad() {
+        self.editView.text = ""
+        self.setVisibleWithAnimation(self.activityIndicator, true)
+        
+        _ = downloadJson(MEMBER_LIST_URL)
+            .subscribe { event in
+                switch event {
+                case .next(t):
+                    print(t)
+                    break
+                case .error:
+                    break
+                case .completed:
+                    break
+                }
+            }
+        
+        // subscribe 또한 위의 코드를 아래처럼 간결하게 onNext 만 처리 가능하다
+        _ = downloadJson(MEMBER_LIST_URL)
+            .subscribe(onNext: { print($0) })
+        
+        // 경우에 따라 onNext와 onError만 처리해도 된다
+        _ = downloadJson(MEMBER_LIST_URL)
+            .subscribe(onNext: { print($0) },
+                       onError: { err in print(err) })
+        
+        // 경우에 따라 onNext와 onCompleted만 처리해도 된다
+            .subscribe(onNext: { print($0) },
+                       onCompleted: { print("Com") })
+    }
+
+**예제2**
+
+        _ = downloadJson(MEMBER_LIST_URL)
+            .subscribe(onNext: { json in
+                DispatchQueue.main.async {
+                    self.editView.text = json
+                    self.setVisibleWithAnimation(self.activityIndicator, false)
+                }
+            })
+        
+        
+        // 위에서 View의 변경을 DispatchQueue 메인스레드에서 처리해줬다면
+        // 아래에서는 DispatchQueue를 없애고 observeOn의 메인스케줄러 한줄 추가 한다.
+        _ = downloadJson(MEMBER_LIST_URL)
+            .observeOn(MainScheduler.instance)  // Sugar API // 이렇게 중간에서 데이터를 바꿔주는 것들을 operator라고 함
+            .subscribe(onNext: { json in
+                self.editView.text = json
+                self.setVisibleWithAnimation(self.activityIndicator, false)
+            })
 
 
 
