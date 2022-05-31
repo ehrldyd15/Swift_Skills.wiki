@@ -7,7 +7,9 @@
 1. Create
 2. Subscribe
 3. onNext
+
 ------끝------
+
 4. onCompleted / on Error
 5. Disposed
 
