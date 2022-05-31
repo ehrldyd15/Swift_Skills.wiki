@@ -44,7 +44,7 @@
         self.setVisibleWithAnimation(self.activityIndicator, true)
         
         _ = downloadJson(MEMBER_LIST_URL)
-            .subscribe { event in  //이 시점에서 Observable의 dataTask가 동작한다.
+            .subscribe { event in  ✅ 이 시점에서 Observable의 dataTask가 동작한다.
                 switch event {
                 case .next:
                     break
@@ -53,7 +53,7 @@
                 case .completed:
                     break
                 }
-            } // 이 클로저 안에서는 작업이 끝나면 dispose()가 실행되기 때문에 순환참조가 발생하지 않음
+            } ✅ 이 클로저 안에서는 작업이 끝나면 dispose()가 실행되기 때문에 순환참조가 발생하지 않음
     }
 
 비동기적으로 생기는 데이터를 리턴값으로 전달하기 위해서 
@@ -124,21 +124,40 @@
 
         _ = downloadJson(MEMBER_LIST_URL)
             .subscribe(onNext: { json in
-                DispatchQueue.main.async {
+             ✅  DispatchQueue.main.async { ✅
                     self.editView.text = json
                     self.setVisibleWithAnimation(self.activityIndicator, false)
                 }
             })
         
-        
-        // 위에서 View의 변경을 DispatchQueue 메인스레드에서 처리해줬다면
-        // 아래에서는 DispatchQueue를 없애고 observeOn의 메인스케줄러 한줄 추가 한다.
         _ = downloadJson(MEMBER_LIST_URL)
-            .observeOn(MainScheduler.instance)  // Sugar API // 이렇게 중간에서 데이터를 바꿔주는 것들을 operator라고 함
+         ✅ .observeOn(MainScheduler.instance) ✅
             .subscribe(onNext: { json in
                 self.editView.text = json
                 self.setVisibleWithAnimation(self.activityIndicator, false)
             })
+
+위 코드에서 View의 변경을 DispatchQueue 메인스레드에서 처리해줬다면
+
+아래에서는 DispatchQueue를 없애고 observeOn의 메인스케줄러 한줄 추가 한다.
+
+observeOn도 역시 Sugar API에 속하며 이렇게 중간에서 데이터를 바꿔주는 것들을 operator라고 한다.
+
+ 
+**예제3**
+
+        _ = downloadJson(MEMBER_LIST_URL)
+            .map { json in json?.count ?? 0 } ✅
+            .filter { cnt in cnt > 0 } ✅
+            .map { "\($0)" } ✅
+            .observeOn(MainScheduler.instance)
+            .subscribe(onNext: { json in
+                self.editView.text = json
+                self.setVisibleWithAnimation(self.activityIndicator, false)
+            })
+
+이런식으로 map, filter, map등으로 데이터를 다양하게 바꿀 수 있다.
+
 
 
 
