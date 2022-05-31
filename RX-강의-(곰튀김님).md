@@ -160,7 +160,7 @@ observeOn도 역시 Sugar API에 속하며 이렇게 중간에서 데이터를 �
 
 역시 이러한 것들도 operator라고 부른다.
 
-
+더 많은 operator는 https://reactivex.io/documentation/operators.html 여기에서 확인 가능하다.
 
 
 ### 참고자료
