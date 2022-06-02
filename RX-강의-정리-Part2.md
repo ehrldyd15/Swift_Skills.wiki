@@ -24,6 +24,56 @@ Map은 위 아래 다 Observable이다
 
 Map은 처음부터 쓸 수 있는게 아니라 기존 Observable이 있어야 다음 Observable과 연결해서 쓸 수 있다.
 
+### Filter
+
+<img width="515" alt="스크린샷 2022-06-02 오전 9 55 54" src="https://user-images.githubusercontent.com/46097621/171525228-0998587b-2e95-440b-b0ed-e5b5f9b53dea.png">
+
+### ObserveOn
+
+<img width="509" alt="스크린샷 2022-06-02 오전 10 00 11" src="https://user-images.githubusercontent.com/46097621/171525965-ac98cdf6-e9ed-430d-9489-ab9cee8d08af.png">
+
+마찬가지로 위 아래가 Observable인데 
+
+검은색 스레드를 ObserveOn을 이용해서 주황색 스레드로 바꾸면 
+
+ObserveOn 밑에 줄 부터 주황색 스레드가 적용된다.
+
+<img width="510" alt="스크린샷 2022-06-02 오전 10 00 33" src="https://user-images.githubusercontent.com/46097621/171526290-df2c2740-d8ca-4fe0-af3e-545f79647639.png">
+
+ObserveOn을 이용해서 주황색으로 스레드 변경 후 
+
+SubscribeOn으로 스레드를 파란색으로 변경해도 그 밑으로는 적용이 안된다.
+
+맨위의 파란색 스레드 부터 적용되기 때문이다.
+
+ObserveOn은 다음줄부터 영향을, SubscribeOn은 첫째줄에 영향을 준다라고 이해하면 좋겠다.
+
+        _ = downloadJson(MEMBER_LIST_URL)
+            .subscribeOn(ConcurrentDispatchQueueScheduler(qos: .default)) ✅  //위치 상관없음
+            .map { json in json?.count ?? 0 }
+            .filter { cnt in cnt > 0 }
+            .map { "\($0)" }
+            .observeOn(MainScheduler.instance)
+            .//subscribeOn(ConcurrentDispatchQueueScheduler(qos: .default)) ✅  //위치 상관없음
+            .subscribe(onNext: { json in
+                self.editView.text = json
+                self.setVisibleWithAnimation(self.activityIndicator, false)
+            })
+
+default qos를 갖는 DispatchQueue 스레드에서 코드가 처음부터 실행이 된다.
+
+map, filter 들도 마찬가지로 Concurrent 스레드에서 실행이 된다.
+
+observeOn으로 메인스레드로 바꾸고 나서는 subscribe가 메인스레드에서 실행이 된다.
+
+여기서 중요한 점은 subscribeOn은 위치와 상관이 없다. 
+
+어디에 있든 첫번쨰 어떤 스레드에서 동작할거냐를 지정해주기 때문이다.
+
+
+
+
+
 
 **참고자료**
 
