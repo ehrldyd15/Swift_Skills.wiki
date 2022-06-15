@@ -98,6 +98,92 @@ myName는 상수이기 때문에 옵셔널타입이라도 nil을 할당할 수 �
 
 하지만 var로 선언하게되면 var로 선언된 프로퍼티의 값도 변경할 수 있다. (당연히 name은 상수니 변경불가)
 
+## 지연 저장 프로퍼티
+
+프로퍼티가 호출되기 전까지는 선언만 될 뿐 초기화하지 않고, 
+
+프로퍼티가 호출되면 초기화하는 저장 프로퍼티이다.
+
+    class Contacts {
+        var email: String = ""
+        var address: String = ""
+        
+        init() { print("초기화 완료") } ✅
+    }
+
+    class Human {
+        var name: String = "unknown"
+        var contacts: Contacts = .init() ✅
+    }
+
+    let human: Human = .init()
+
+    // 초기화 완료
+
+human이라는 인스턴스를 만들고 초기화를 하면 Human 인스턴스 내의 모든 프로퍼티들이 초기화 되며
+
+contacts라는 프로퍼티도 초기화된다. 따라서 Contacts 클래스의 초기화 구문이 실행되는 것이다.
+
+    class Contacts {
+        var email: String = ""
+        var address: String = ""
+        
+        init() { print("초기화 완료") } ❌ // 실행되지 않음
+    }
+
+    class Human {
+        var name: String = "unknown"
+        lazy var contacts: Contacts = .init() ✅
+    }
+
+    let human: Human = .init()
+
+contacts에 lazy키워드가 붙으면 지연되기 떄문에 Contacts를 초기화 하지 않음
+
+    human.contacts.address = "none"
+    
+    // 초기화 완료 ✅
+
+하지만 contacts라는 변수에 접근하게 되면 이때 contacts란 변수가 초기화되면서 Contacts의 초기화 구문이 실행된다.
+
+    lazy let contacts: Contacts = .init() ❌ // error: 'lazy' cannot be used on a let
+    lazy var contacts: Contacts = .init() ✅
+
+참고로 lazy 키워드는 항상 변수로 사용해야 한다. 
+
+    class Contacts {
+       var email: [String] = .init(repeating: "", count: 100000)
+       var address: String = ""
+
+       init() { print("초기화 완료") }
+    }
+
+    class User {
+       let name: String = "unknown"
+       lazy var contacts: Contacts = .init()
+    }
+
+위와 같은 정보가 있다고 생각해보자
+
+만약 절반의 User만 Contacts 정보를 가지고 있다고 할떄 
+
+lazy 키워드를 붙여주지 않는다면 Contacts라는 인스턴스가 100,000개가 생겨버릴것이다. 
+
+(lazy 키워드르 사용하여 Contacts 정보를 가지고 있지 않은 User의 인스턴스는 아예 초기화를 시키지 않아도 되니 성능면에서 좋다..
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ### 참고자료
 
 https://babbab2.tistory.com/118
