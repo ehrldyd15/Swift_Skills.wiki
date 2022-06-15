@@ -74,8 +74,8 @@
         }
     }
      
-    Human.alias             // "Human Type Property"
-    Person.alias            // "Sodeul Type Property"
+    Human.alias  // "Human Type Property"
+    Person.alias // "Person Type Property"
 
     class Human {
         static var alias: String { ✅ static으로 선언하여 오버라이딩 불가능
