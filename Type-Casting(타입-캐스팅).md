@@ -200,7 +200,7 @@ human은 실제 Teacher이란 인스턴스를 생성했지만 업캐스팅을 �
 
         var student: Student = human as? Student ✅ // nil 반환
 
-as를 이용한 다운ㅇ캐스팅의 다른 예제를 보자
+as를 이용한 다운캐스팅의 다른 예제를 보자
 
         for human in people {
            if let teaher = human as? Teacher {
