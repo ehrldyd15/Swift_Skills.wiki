@@ -68,7 +68,7 @@ queryItems 프로퍼티로 쿼리들에 접근이 가능하다.
 
     "my-app://home/sub?name=jake"
 
-`1. MyDeepLink 정리`
+**`1. MyDeepLink 정리`**
 
 - 딥링크의 종류를 enum의 case로 나타내기 위해서 enum으로 정의한다.
 
@@ -76,7 +76,7 @@ queryItems 프로퍼티로 쿼리들에 접근이 가능하다.
 
     }
 
-`2. scheme 정의`
+**`2. scheme 정의`**
 
 - enum 안에서는 stored property를 사용할 수 없으므로 static으로 선언한다.
 
@@ -86,11 +86,11 @@ queryItems 프로퍼티로 쿼리들에 접근이 가능하다.
 
     private static var scheme: String { return "my-app" }
 
-`3. 딥링크 케이스 정의`
+**`3. 딥링크 케이스 정의`**
 
     case home(name: String?)
 
-`4. host, path, queryItems 정의`
+**`4. host, path, queryItems 정의`**
 
     var host: String {
       switch self {
@@ -113,7 +113,7 @@ queryItems 프로퍼티로 쿼리들에 접근이 가능하다.
       }
     }
 
-`5. 초기화 할 때 사용할 메소드 준비`
+**`5. 초기화 할 때 사용할 메소드 준비`**
 
 queryItems에서 key값에 대한 value값을 가져오는 함수 extension으로 정의
 
@@ -128,7 +128,7 @@ queryItems에서 key값에 대한 value값을 가져오는 함수 extension으�
         
     }
 
-`6. init 정의`
+**`6. init 정의`**
 
 switch문과 ~= 연산자를 사용한 패턴 매칭을 이용하여 초기화
 
