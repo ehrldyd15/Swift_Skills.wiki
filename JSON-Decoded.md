@@ -41,12 +41,12 @@ Codable 프로토콜을 준수한다.
         """
 
         let jsonData = Data(data.utf8)
-        var param = OnePassParamModel()
+        var param = OnePassParamModel() 
 
         do {
-            let decoded = try JSONDecoder().decode(OnePassParamModel.self, from: jsonData)
+            let decoded = try JSONDecoder().decode(OnePassParamModel.self, from: jsonData) ✅
             param = decoded
-            print(decoded)
+            print(decoded) ✅
         } catch {
             print(error.localizedDescription)
         }
@@ -59,3 +59,5 @@ Codable 프로토콜을 준수한다.
         //       verifyType: Optional("2"), 
         //    asyncCallback: Optional("cbOnePassRegist"),
         //          svcTrId: nil)
+
+원하는 모델로 Decode하면 된다. 
