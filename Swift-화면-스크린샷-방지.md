@@ -1,6 +1,6 @@
 # 스크린샷 방지 
 
-![스크린샷 2022-11-24 오전 10 01 11](https://user-images.githubusercontent.com/46097621/203671456-884de919-7cb7-451f-a7ff-86377e55c5b2.png)
+![스크린샷 2023-02-02 오후 2 53 46](https://user-images.githubusercontent.com/46097621/216243271-70fdefdd-fbbf-48f9-950f-9f7191289771.png)
 
 makeSecure()를 원하는 뷰에 걸어두면 
 
