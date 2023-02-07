@@ -40,7 +40,9 @@ makeSecure()를 viewDidLoad에서 원하는 뷰에 걸어두면
 
 ![스크린샷 2023-02-07 오후 12 15 49](https://user-images.githubusercontent.com/46097621/217139512-6c0490b9-c08d-41b9-81e6-ea5a6627b9a2.png)
 
+### 참고 자료
 
+https://ios-development.tistory.com/1145
 
 
 
