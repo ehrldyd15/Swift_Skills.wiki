@@ -36,9 +36,9 @@ makeSecure()를 viewDidLoad에서 원하는 뷰에 걸어두면
 
    -> 따라서 기존 코드에서 frame.origin, frame.size등을 정의해줬다.
 
-![스크린샷 2023-02-07 오후 12 14 57](https://user-images.githubusercontent.com/46097621/217139501-c3db9b37-baae-4102-85cb-ad358d160ade.png)
+![스크린샷 2023-02-07 오후 1 26 40](https://user-images.githubusercontent.com/46097621/217148460-acf2affb-bf42-4fc4-a0bd-e3809bd7a07a.png)
 
-![스크린샷 2023-02-07 오후 12 15 49](https://user-images.githubusercontent.com/46097621/217139512-6c0490b9-c08d-41b9-81e6-ea5a6627b9a2.png)
+![스크린샷 2023-02-07 오후 1 26 46](https://user-images.githubusercontent.com/46097621/217148479-00728bc6-b243-4b61-a4cf-fd4ff71a9410.png)
 
 ### 참고 자료
 
